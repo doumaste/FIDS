@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flight Information Display System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">✈️ Flight Information Display System</div>
+    <div id="sessionInfo" class="session-info hidden"></div>
+  </header>
+
+  <main class="container">
+    <section id="flash"></section>
+
+    <section id="loginSection" class="card auth-card">
+      <h1>Login</h1>
+      <p>Admin dapat mengatur jadwal, user hanya dapat melihat tampilan.</p>
+      <form id="loginForm" class="form-grid">
+        <label>Username <input id="username" required /></label>
+        <label>Password <input id="password" type="password" required /></label>
+        <button type="submit">Masuk</button>
+      </form>
+      <div class="demo">
+        <p><strong>Akun demo:</strong></p>
+        <ul>
+          <li>admin / admin123</li>
+          <li>user / user123</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="dashboardSection" class="hidden">
+      <section class="card">
+        <h2>Jadwal Keberangkatan & Kedatangan</h2>
+        <p>Informasi jadwal penerbangan untuk pengguna bandara.</p>
+      </section>
+
+      <section id="adminFormSection" class="card hidden">
+        <h3>Input Jadwal (Admin)</h3>
+        <form id="flightForm" class="form-grid admin-form">
+          <label>Nomor Penerbangan <input name="flightNumber" required /></label>
+          <label>Maskapai <input name="airline" required /></label>
+          <label>Kota Asal/Tujuan <input name="city" required /></label>
+          <label>Waktu (YYYY-MM-DD HH:MM) <input name="time" placeholder="2026-03-08 13:45" required /></label>
+          <label>Terminal <input name="terminal" required /></label>
+          <label>Gate <input name="gate" required /></label>
+          <label>Status <input name="status" placeholder="On Time / Delayed" required /></label>
+          <label>Tipe
+            <select name="type" required>
+              <option value="departure">Keberangkatan</option>
+              <option value="arrival">Kedatangan</option>
+            </select>
+          </label>
+          <button type="submit">Tambah Jadwal</button>
+        </form>
+      </section>
+
+      <section class="grid-2">
+        <article class="card">
+          <h3>Keberangkatan</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Flight</th><th>Maskapai</th><th>Tujuan</th><th>Jadwal</th><th>Terminal</th><th>Gate</th><th>Status</th><th class="admin-col">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="departureTable"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Kedatangan</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Flight</th><th>Maskapai</th><th>Asal</th><th>Jadwal</th><th>Terminal</th><th>Gate</th><th>Status</th><th class="admin-col">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="arrivalTable"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
